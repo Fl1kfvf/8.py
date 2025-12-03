@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Список работ</h2>
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Название работы</th>
+                        <th>Ответственный</th>
+                        <th>Продолжительность (часы)</th>
+                        <th>Команда</th>
+                        <th>Статус</th>
+                        <th>Дата начала</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td><strong>{{ job.id }}</strong></td>
+                        <td>{{ job.job }}</td>
+                        <td>
+                            {% set leader = job.leader %}
+                            {% if leader %}
+                                {{ leader.surname }} {{ leader.name }}
+                            {% else %}
+                                Не указан
+                            {% endif %}
+                        </td>
+                        <td>{{ job.work_size }}</td>
+                        <td>{{ job.collaborators }}</td>
+                        <td>
+                            {% if job.is_finished %}
+                                <span class="badge bg-success">Завершена</span>
+                            {% else %}
+                                <span class="badge bg-warning">В процессе</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ job.start_date.strftime('%d.%m.%Y %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <a href="/add_job" class="btn btn-primary mt-3">Добавить новую работу</a>
+    </div>
+</div>
+{% endblock %}

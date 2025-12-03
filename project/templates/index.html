@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="text-center">Марсианская экспедиция</h1>
+        <p class="lead text-center">Учет работ и управление колонией на Марсе</p>
+        
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Информация о системе</h5>
+                <p class="card-text">
+                    Система предназначена для учета работ, выполняемых колонистами на Марсе.
+                    Здесь вы можете:
+                </p>
+                <ul>
+                    <li>Просматривать список текущих работ</li>
+                    <li>Регистрировать новых колонистов</li>
+                    <li>Добавлять новые работы</li>
+                    <li>Создавать департаменты</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Статистика</h5>
+                        <p class="card-text">
+                            {% with total_users = users|length if users else 0 %}
+                            <strong>Колонистов:</strong> {{ total_users }}<br>
+                            {% endwith %}
+                            {% with total_jobs = jobs|length if jobs else 0 %}
+                            <strong>Работ:</strong> {{ total_jobs }}<br>
+                            {% endwith %}
+                            {% with total_depts = departments|length if departments else 0 %}
+                            <strong>Департаментов:</strong> {{ total_depts }}
+                            {% endwith %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Быстрые ссылки</h5>
+                        <div class="d-grid gap-2">
+                            <a href="/jobs" class="btn btn-primary">Просмотреть все работы</a>
+                            <a href="/register" class="btn btn-success">Зарегистрировать колониста</a>
+                            <a href="/add_job" class="btn btn-warning">Добавить новую работу</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
